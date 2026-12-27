@@ -1,0 +1,8 @@
+NVIDIA GeForce RTX 3080 Ti subgroupSize=32
+N=1 groups=1 lastSum=255 PASS
+N=63 groups=1 lastSum=9882 PASS
+N=64 groups=1 lastSum=10137 PASS
+N=65 groups=2 lastSum=63 PASS
+N=127 groups=2 lastSum=9583 PASS
+N=128 groups=2 lastSum=9673 PASS
+N=1921 groups=31 lastSum=127 PASS

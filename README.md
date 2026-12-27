@@ -1,1 +1,38 @@
-# mobile-graphics-course
+# 移动图形与显示系统
+
+从手机 SoC 的一次访存出发，追踪一帧图像怎样经过 GPU、驱动、图形 API 和系统合成器到达屏幕。以 OpenHarmony 为主线，结合 Android 与上游 Linux 源码对照。
+
+## 开始学习
+
+[下载整套课程 ZIP](https://github.com/fengtian9311/mobile-graphics-course/archive/refs/heads/main.zip)，完整解压后在浏览器中打开 **course/课程导航.html**。GitHub 文件页展示 HTML 源码，交互图表请在本地打开。查看外部源码与官方手册需要联网。
+
+- [20 卷 100 章核心讲义](course/移动图形显示系统-20卷100章.html) 覆盖芯片、内核、数学、光栅化、KMD、UMD、图形 API、窗口、显示、3DGS 与神经混合渲染。
+- [20 卷配套实验](course/20卷配套实验.py) 可以按分节执行。
+- 深度精讲目前更新到第 02 卷第 1 讲，包括两讲导论和六讲正文。下表列出独立讲义。
+
+|卷次|讲义|插图|配套实验|
+|---|---|---:|---|
+|00.01|[移动图形显示系统全景](course/00-01-移动图形显示系统全景.html)|19|见讲义|
+|00.02|[手机 SoC 硬件架构全景](course/00-02-手机SoC硬件架构全景.html)|21|见讲义|
+|01.01|[晶体管、逻辑门与计算单元](course/01-01-晶体管逻辑门与计算单元.html)|21|[Python](course/01-01-数字电路与像素实验.py)|
+|01.02|[CPU 微架构、指令流水线、乱序执行与分支预测](course/01-02-CPU微架构与乱序执行.html)|25|[Python](course/01-02-CPU微架构实验.py)|
+|01.03|[SIMD、SIMT 与 GPU 大规模并行计算原理](course/01-03-SIMD与SIMT并行计算.html)|27|[Python](course/01-03-并行计算实验.py)|
+|01.04|[Cache、TLB、MMU 与内存一致性](course/01-04-Cache与地址翻译.html)|24|[Python](course/01-04-内存系统实验.py)|
+|01.05|[SoC 总线、AXI 协议、片上互连与内存带宽](course/01-05-AXI与片上互连.html)|26|[Python](course/01-05-总线与带宽实验.py)|
+|02.01|[进程、线程、上下文切换与调度](course/02-01-进程线程与调度.html)|25|[Python](course/02-01-线程调度实验.py)|
+
+## 实验环境
+
+Python 3.10 或更高版本，使用标准库。保留断言以便自动核对结果。在仓库根目录运行以下命令。
+
+```sh
+python -X utf8 course/20卷配套实验.py
+python -X utf8 course/01-05-总线与带宽实验.py
+python -X utf8 course/02-01-线程调度实验.py
+```
+
+第 01 卷第 3 讲提供 [Vulkan 实验源码](vulkan/) 和 [含 SPIR-V 的工程包](course/01-03-Vulkan实验.zip)。在 vulkan 目录按讲义编译运行。桌面 GPU 验证记录只用于核对数值。第 5 讲提供 [AXI 写通道采样示例](course/01-05-写通道.csv)，可将文本粘入讲义中的采样区重放。
+
+## 资料与适用范围
+
+各讲标明所用版本和源文件链接。教学模型中的缓存、带宽、调度和帧时序参数用于复算，手机上的实际配置需结合对应固件与测量。OpenHarmony 开源实现与商品手机实现可能有差异。源码摘录的版权与许可归各上游项目，复用前请查阅相应源文件及项目许可。
