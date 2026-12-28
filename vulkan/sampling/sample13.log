@@ -1,0 +1,9 @@
+NVIDIA GeForce RTX 3080 Ti subgroupSize=32
+N=1 uniform=1.93301 cosine=2.06066 target=1.66667 maxAbs=4.79547e-08 PASS
+N=16 uniform=1.65279 cosine=1.66628 target=1.66667 maxAbs=1.95863e-07 PASS
+N=63 uniform=1.66405 cosine=1.66618 target=1.66667 maxAbs=3.75159e-07 PASS
+N=64 uniform=1.66471 cosine=1.66638 target=1.66667 maxAbs=2.29761e-07 PASS
+N=65 uniform=1.66712 cosine=1.66722 target=1.66667 maxAbs=2.97359e-07 PASS
+N=128 uniform=1.66595 cosine=1.66654 target=1.66667 maxAbs=4.13412e-07 PASS
+N=256 uniform=1.66641 cosine=1.66661 target=1.66667 maxAbs=3.56969e-07 PASS
+N=512 uniform=1.66657 cosine=1.66665 target=1.66667 maxAbs=3.52255e-07 PASS
