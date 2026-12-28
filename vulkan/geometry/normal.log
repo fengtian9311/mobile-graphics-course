@@ -1,0 +1,6 @@
+NVIDIA GeForce RTX 3080 Ti subgroupSize=32
+N=1 rejected=0 maxAbs=9.53674e-08 firstDots=9.24687e-09,-0.6 PASS
+N=63 rejected=7 maxAbs=1.37919e-07 firstDots=9.24687e-09,-0.6 PASS
+N=64 rejected=7 maxAbs=1.37919e-07 firstDots=9.24687e-09,-0.6 PASS
+N=65 rejected=7 maxAbs=1.37919e-07 firstDots=9.24687e-09,-0.6 PASS
+N=129 rejected=14 maxAbs=1.37919e-07 firstDots=9.24687e-09,-0.6 PASS

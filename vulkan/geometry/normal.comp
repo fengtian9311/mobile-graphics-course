@@ -1,0 +1,23 @@
+#version 450
+layout(local_size_x=64) in;
+struct Case { vec4 params; vec4 correct; vec4 control; };
+layout(std430, set=0, binding=0) buffer Cases { Case tests[]; };
+layout(push_constant) uniform Args { uint count; float eps; } pc;
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if (i>=pc.count) return;
+    vec4 p=tests[i].params;
+    mat2 A=mat2(p.x,0.0,p.z,p.y);
+    vec2 t=A*vec2(1,1);
+    vec2 n=vec2(-1,1);
+    float det=determinant(A);
+    if (abs(det)<=pc.eps) {
+        tests[i].correct=vec4(0.0);
+        tests[i].control=vec4(0.0);
+        return;
+    }
+    vec2 right=normalize(transpose(inverse(A))*n);
+    vec2 wrong=normalize(A*n);
+    tests[i].correct=vec4(right,dot(normalize(t),right),sign(det));
+    tests[i].control=vec4(wrong,dot(normalize(t),wrong),det);
+}
